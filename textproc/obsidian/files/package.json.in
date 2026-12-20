@@ -1,0 +1,7 @@
+{
+  "name": "obsidian",
+  "version": "%%APP_VERSION%%",
+  "description": "Obsidian",
+  "main": "launcher.cjs",
+  "desktopName": "md.obsidian.Obsidian.desktop"
+}

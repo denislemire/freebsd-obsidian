@@ -12,6 +12,6 @@ if [ ! -f "$config/obsidian.json" ]; then
 fi
 
 %%WAYLAND_FIX%%if [ "${OBSIDIAN_WAYLAND_FIX:-1}" = 0 ]; then
-%%WAYLAND_FIX%%    exec %%LOCALBASE%%/share/electron%%ELECTRON_VER%%/electron %%DATADIR%%/resources/app.asar "$@"
+%%WAYLAND_FIX%%    exec %%LOCALBASE%%/share/electron%%ELECTRON_VER%%/electron %%DATADIR%%/resources/%%APP_ENTRY%% "$@"
 %%WAYLAND_FIX%%fi
 exec %%DATADIR%%/obsidian "$@"
