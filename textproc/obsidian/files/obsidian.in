@@ -1,14 +1,17 @@
 #!/bin/sh
 
-# workaround Chromium bug https://bugs.chromium.org/p/chromium/issues/detail?id=918234
-if [ "$DBUS_SESSION_BUS_ADDRESS" = "" ]; then
+# Work around Chromium bug https://bugs.chromium.org/p/chromium/issues/detail?id=918234
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
     export DBUS_SESSION_BUS_ADDRESS="autolaunch:"
 fi
 
-# disable auto updater on first run
-if [ ! -f $HOME/.config/obsidian/obsidian.json ]; then
-    mkdir -p $HOME/.config/obsidian/
-    echo '{"updateDisabled":true}' > $HOME/.config/obsidian/obsidian.json
+config="$HOME/.config/obsidian"
+if [ ! -f "$config/obsidian.json" ]; then
+    mkdir -p "$config"
+    echo '{"updateDisabled":true}' > "$config/obsidian.json"
 fi
 
+%%WAYLAND_FIX%%if [ "${OBSIDIAN_WAYLAND_FIX:-1}" = 0 ]; then
+%%WAYLAND_FIX%%    exec %%LOCALBASE%%/share/electron%%ELECTRON_VER%%/electron %%DATADIR%%/resources/app.asar "$@"
+%%WAYLAND_FIX%%fi
 exec %%DATADIR%%/obsidian "$@"
