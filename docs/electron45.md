@@ -80,3 +80,11 @@ In a GNOME session on the Intel Iris Xe, the compositor advertised
 `wp_linux_drm_syncobj_manager_v1` and the rebuilt Electron did not bind it.
 Electron reported hardware GPU compositing, rasterization and WebGL via
 ANGLE and Mesa. No GPU-disable flag or separate Wayland proxy was used.
+
+### Remaining issue on the live desktop
+
+The first GNOME session with the source-patched build saved new notes but
+later became unresponsive. A renderer thread used a full core and renderer
+memory exceeded 1 GiB. A subsequent profiled launch initially stayed near
+450 MiB. The short automated edit test does not establish sustained desktop
+responsiveness. The later stall has not been attributed to a specific cause.
